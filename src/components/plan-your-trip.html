@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plan Your Trip - Trip Cambodia</title>
+  <link rel="stylesheet" href="../output.css">
+</head>
+
+<body class="bg-gray-50 text-gray-800">
+
+  <!-- Header -->
+  <header class="fixed top-0 left-0 w-full bg-white shadow-md z-50">
+    <div class="container mx-auto flex items-center justify-between h-[70px] px-4">
+
+      <!-- Logo -->
+      <a href="index.html" class="flex items-center space-x-2">
+        <img src="./image/NIEI.png" alt="Logo" class="h-8 w-auto">
+        <span class="sm:text-sm md:text-xl font-bold text-blue-600">Trip Cambodia</span>
+      </a>
+
+      <!-- Navigation -->
+      <nav class="hidden md:flex space-x-6 font-medium text-gray-700">
+        <a href="../../index.html" class="hover:text-blue-600">Home</a>
+        <a href="../../index.html/" class="hover:text-blue-600">Destinations</a>
+        <a href="../../index.html/" class="hover:text-blue-600">Activities</a>
+        <a href="../../index.html/" class="hover:text-blue-600">Trip Plan</a>
+      </nav>
+
+      <!-- CTA Button -->
+      <a href="./plan-your-trip.html"
+        class="hidden md:inline-block px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">
+        Plan Your Trip
+      </a>
+
+      <!-- Mobile Menu Button -->
+      <button id="menuBtn" aria-label="Toggle Menu"
+        class="md:hidden text-gray-700 focus:outline-none text-2xl">☰</button>
+    </div>
+
+    <!-- Mobile Slide-out Menu -->
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-white shadow-md overflow-hidden">
+      <nav id="mobileNav"
+        class="flex flex-col space-y-4 px-6 py-4 transform -translate-x-full transition-transform duration-300 ease-in-out">
+        <a href="../../index.html/" class="hover:text-blue-600">Home</a>
+        <a href="../../index.html/" class="hover:text-blue-600">Destinations</a>
+        <a href="../../index.html/" class="hover:text-blue-600">Activities</a>
+        <a href="../../index.html/" class="hover:text-blue-600">Trip Plan</a>
+        <a href="./plan-your-trip.html"
+          class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition text-center w-[150px]">
+          Plan Your Trip
+        </a>
+      </nav>
+    </div>
+
+  </header>
+
+  <!-- Spacer for fixed header -->
+  <div class="h-[70px]"></div>
+
+  <!-- Page Header -->
+  <section class="bg-red-600 text-white py-16 text-center">
+    <h1 class="text-4xl md:text-5xl font-bold">Plan Your Trip</h1>
+    <p class="mt-4 text-lg md:text-xl">Select your destinations, activities, and days to generate your itinerary</p>
+  </section>
+
+  <!-- Trip Planning Form -->
+  <main class="container mx-auto px-4 py-12">
+    <div class="grid gap-8 md:grid-cols-2">
+
+      <!-- Form -->
+      <form id="tripForm" class="bg-white rounded-xl shadow p-6 space-y-4 h-[550px]">
+        <h2 class="text-2xl font-bold mb-4">Choose your options</h2>
+
+        <!-- Destinations -->
+        <div>
+          <label class="block font-semibold mb-2">Destinations:</label>
+          <select id="destinations" multiple class="w-full border border-gray-300 rounded p-2">
+            <option value="Siem Reap">Siem Reap – Angkor Wat</option>
+            <option value="Phnom Penh">Phnom Penh – Capital City</option>
+            <option value="Sihanoukville">Sihanoukville – Beaches</option>
+            <option value="Kampot">Kampot – Countryside</option>
+            <option value="Battambang">Battambang – Culture</option>
+            <option value="Ratanakiri">Ratanakiri – Nature</option>
+          </select>
+        </div>
+
+        <!-- Activities -->
+        <div>
+          <label class="block font-semibold mb-2">Activities:</label>
+          <select id="activities" multiple class="w-full border border-gray-300 rounded p-2">
+            <option value="Temple Visit">Temple Visit</option>
+            <option value="City Tour">City Tour</option>
+            <option value="Beach Relax">Beach Relax</option>
+            <option value="Hiking">Hiking</option>
+            <option value="Boat Ride">Boat Ride</option>
+            <option value="Food Tasting">Food Tasting</option>
+          </select>
+        </div>
+
+        <!-- Days -->
+        <div>
+          <label class="block font-semibold mb-2">Number of Days:</label>
+          <input type="number" id="days" min="1" max="14" value="3" class="w-full border border-gray-300 rounded p-2">
+        </div>
+
+        <!-- Generate Button -->
+        <button type="button" id="generateBtn"
+          class="w-full bg-red-600 text-white rounded-lg py-2 font-semibold hover:bg-red-700">
+          Generate Itinerary
+        </button>
+      </form>
+
+      <!-- Itinerary Preview -->
+      <div class="bg-white rounded-xl shadow p-6" id="itineraryPreview">
+        <h2 class="text-2xl font-bold mb-4">Your Itinerary Preview</h2>
+        <p class="text-gray-600">Select your destinations, activities, and days, then click "Generate Itinerary".</p>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-gray-800 text-white text-center py-6 mt-12">
+    <p>&copy; 2025 Trip Cambodia. All rights reserved.</p>
+  </footer>
+
+  <!-- JS -->
+  <script>
+    const menuBtn = document.getElementById("menuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+    const mobileNav = document.getElementById("mobileNav");
+
+    // Toggle menu open/close
+    menuBtn.addEventListener("click", () => {
+      mobileMenu.classList.toggle("hidden");
+
+      setTimeout(() => {
+        mobileNav.classList.toggle("-translate-x-full");
+        mobileNav.classList.toggle("translate-x-0");
+      }, 100);
+    });
+
+    // Close menu immediately when clicking a link
+    document.querySelectorAll("#mobileNav a").forEach(link => {
+      link.addEventListener("click", () => {
+        mobileNav.classList.add("-translate-x-full");
+        mobileNav.classList.remove("translate-x-0");
+        mobileMenu.classList.add("hidden"); // 👉 instantly hide menu bar
+      }, 3000);
+    });
+
+     // Generate Itinerary
+  const generateBtn = document.getElementById("generateBtn");
+  const preview = document.getElementById("itineraryPreview");
+
+  generateBtn.addEventListener("click", () => {
+    // Get selected options
+    const dest = Array.from(document.getElementById("destinations").selectedOptions).map(o => o.text);
+    const act = Array.from(document.getElementById("activities").selectedOptions).map(o => o.text);
+    const days = parseInt(document.getElementById("days").value);
+
+    // ✅ Add title only once
+    if (!preview.querySelector("h2")) {
+      preview.innerHTML = `<h2 class="text-2xl font-bold mb-4">Your Itinerary Preview</h2>`;
+    }
+
+    if (dest.length === 0 || act.length === 0) {
+      preview.innerHTML += `<p class="text-red-600">⚠️ Please select at least one destination and one activity.</p>`;
+      return;
+    }
+
+    let itineraryHTML = `<div class="bg-gray-100 rounded-xl p-4 mb-4 shadow">
+      <h2 class="text-xl font-bold mb-4">Your ${days}-Day Itinerary</h2>`;
+
+    for (let i = 1; i <= days; i++) {
+      itineraryHTML += `<h3 class="font-semibold mt-4">Day ${i}</h3>`;
+      itineraryHTML += `<ul class="list-disc ml-6">`;
+
+      // List destinations
+      dest.forEach(d => {
+        itineraryHTML += `<li><strong>Destination:</strong> ${d}</li>`;
+      });
+
+      // List activities
+      act.forEach(a => {
+        itineraryHTML += `<li>Activity: ${a}</li>`;
+      });
+
+      itineraryHTML += `</ul>`;
+    }
+
+    itineraryHTML += `</div>`;
+
+    // ✅ Push (append) instead of replace
+    preview.insertAdjacentHTML("beforeend", itineraryHTML);
+  });
+  </script>
+
+</body>
+
+</html>
