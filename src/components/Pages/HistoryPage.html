@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>History Page</title>
+
+    <!-- Tailwind CSS -->
+    <link rel="stylesheet" href="../../output.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+        integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.css" />
+
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.js"></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Battambang:wght@100;300;400;700;900&family=Bokor&family=Fasthand&family=Hanuman:wght@100..900&family=Libre+Barcode+39&family=Moul&display=swap"
+        rel="stylesheet">
+
+    <style>
+        .custom-clamp {
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            /* number of lines */
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .FsT {
+            font-family: "Moul", serif;
+            font-weight: 100;
+            font-style: normal;
+        }
+
+        .FsTDes {
+            font-family: "Bokor", system-ui;
+            font-weight: 400;
+            font-style: normal;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100">
+
+    <!-- header -->
+    <header class="fixed top-0 left-0 w-full bg-white shadow-md z-50">
+        <div class="w-[85%] mx-auto flex items-center justify-between h-[70px] px-4">
+            <!-- Logo -->
+            <a href="index.html" class="flex items-center space-x-2">
+                <img src="../image/logoTrip.png" alt="Trip Cambodia Logo" class=" object-cover " style="width: 56px; height: 56px;" />
+                <!-- <span class="text-base md:text-xl font-bold text-blue-600">ដំណើរកំសាន្តប្រទេសកម្ពុជា</span> -->
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex space-x-6 text-gray-700 text-lg">
+                <a href="../../../index.html" class="hover:text-blue-600 FsTDes"><i class="fa-solid fa-house"></i></a>
+                <a href="../../../index.html" class="hover:text-blue-600 FsTDes">គោលដៅ</a>
+                <a href="../../../index.html" class="hover:text-blue-600 FsTDes">សកម្មភាព</a>
+                <a href="../plan-your-trip.html" class="hover:text-blue-600 FsTDes">ផែនការធ្វើដំណើរ</a>
+            </nav>
+
+            <!-- CTA Button (Desktop only) -->
+            <a href="./src/components/plan-your-trip.html"
+                class="hidden md:inline-block px-4 py-2  text-white rounded-lg  transition">
+                
+            </a>
+
+            <!-- Mobile Menu Button -->
+            <button id="menuBtn" aria-label="Toggle Menu" class="md:hidden text-gray-700 focus:outline-none text-3xl">
+                ☰
+            </button>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white shadow-md">
+            <nav class="flex flex-col space-y-4 px-6 py-4 font-medium text-gray-700">
+                <a href="../../../index.html" class="hover:text-blue-600 FsTDes"><i class="fa-solid fa-house"></i>   </a>
+                <a href="../../../index.html" class="hover:text-blue-600 FsTDes">គោលដៅ</a>
+                <a href="../../../index.html" class="hover:text-blue-600 FsTDes">សកម្មភាព</a>
+                <a href="../plan-your-trip.html" class="hover:text-blue-600 FsTDes">ផែនការធ្វើដំណើរ</a>
+                
+            </nav>
+        </div>
+    </header>
+
+    <!-- Image with buttons -->
+     <div
+        class="relative w-full lg:mt-10 overflow-hidden rounded-lg flex items-center justify-center min-h-[300px] sm:min-h-[400px] md:min-h-[500px] lg:min-h-[600px]">
+
+        <!-- Carousel images -->
+        <div id="carousel-container" class="absolute inset-0 flex items-center justify-center"></div>
+
+        <!-- Dark overlay -->
+        <div class="absolute inset-0 bg-black/50"></div>
+
+        <!-- Prev/Next Buttons -->
+        <button id="prev"
+            class="absolute left-3 top-1/2 -translate-y-1/2 z-20 text-white text-3xl p-3 bg-black/30 rounded-full hover:bg-black/50 transition">
+            ‹
+        </button>
+        <button id="next"
+            class="absolute right-3 top-1/2 -translate-y-1/2 z-20 text-white text-3xl p-3 bg-black/30 rounded-full hover:bg-black/50 transition">
+            ›
+        </button>
+
+        <!-- Bottom Action Buttons -->
+        <div class="absolute bottom-4 left-0 right-0 flex flex-wrap justify-center gap-3 p-3 sm:p-5 z-20">
+            <a href="./SeaPage.html">
+                <button
+                    class="flex items-center gap-2 px-4 py-2 text-sm sm:text-base bg-white rounded shadow-md hover:bg-blue-100 transition FsTDes">
+                    <img class="w-10 h-10 sm:w-12 sm:h-12 rounded-full object-cover" src="../image/sea.png" alt="">
+                    តំបន់​សមុទ្រ
+                </button>
+            </a>
+            <a href="./MountainPage.html">
+                <button
+                    class="flex items-center gap-2 px-4 py-2 text-sm sm:text-base bg-white rounded shadow-md hover:bg-red-100 transition FsTDes">
+                    <img class="w-10 h-10 sm:w-12 sm:h-12 rounded-full object-cover" src="../image/Mountain.png" alt="">
+                    តំបន់ភ្នំ
+                </button>
+            </a>
+        </div>
+    </div>
+
+    <!-- PLAN YOUR TRIP -->
+    <div class="w-[90%] h-auto m-auto mt-10">
+        <h1 class="FsT lg:text-3xl text-md">ដំណើរកម្សាន្តនៅតំបន់ប្រាសាទ</h1>
+        <p class="FsTDes mt-2 text-sm text-gray-700 lg:text-xl">
+            កម្ពុជា គឺជាប្រទេសដែលល្បីល្បាញដោយ ប្រាសាទបុរាណជាច្រើន ដែលកសាងឡើងតាំងពីសម័យអង្គរ (សតវត្សទី ៩–១៥)។
+            ប្រាសាទទាំងនេះត្រូវបានកសាងសម្រាប់ជំនឿសាសនាព្រះហិណ្ឌូ និងព្រះពុទ្ធ ជាផ្នែកមួយនៃអរិយធម៌ខ្មែរ។
+            អង្គរវត្ត – ប្រាសាទធំបំផុតលើពិភពលោក និងជារូបសញ្ញាជាតិ។
+            ប្រាសាទបាយ័ន – ល្បីដោយរូបមុខព្រះជាម្ចាស់ជាច្រើន។
+            បន្ទាយស្រី – ប្រាសាទថ្មពណ៌ផ្កាឈូក ដ៏ស្រស់ស្អាត។
+            ប្រាសាទព្រះវិហារ – ស្ថិតលើភ្នំដងរែក និងជាមរតកពិភពលោក។
+            ប្រាសាទទាំងនេះ មិនត្រឹមតែជាកន្លែងបូជាសាសនាទេ ប៉ុន្តែថែមទាំងជាស្នាដៃស្ថាបត្យកម្មដ៏អស្ចារ្យ
+            និងជាមរតកវប្បធម៌របស់ជាតិខ្មែរ ដែលទាក់ទាញភ្ញៀវទេសចរពីទូទាំងពិភពលោក។
+        </p>
+    </div>
+
+    <!-- Main Content -->
+    <main class="w-[90%] mx-auto px-2 sm:px-6 lg:px-8 py-8">
+
+        <!-- Destinations -->
+        <section id="DestinationsStory" class="mb-16">
+            <div class="bg-green-600 text-white md:py-5 py-2 text-center rounded-lg mb-8">
+                <h1 class="text-xl md:text-4xl FsT">គោលដៅ</h1>
+            </div>
+            <div id="DestinationsStoryPage" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            </div>
+        </section>
+
+        <!-- Sea Stay -->
+        <section id="StayStory" class="mb-16">
+            <div class="bg-red-600 text-white md:py-5 py-2 text-center rounded-lg mb-8">
+                <h1 class="text-xl md:text-4xl FsT">កន្លែងស្នាក់នៅ</h1>
+            </div>
+            <div id="StayStoryPage" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal -->
+    <div id="detailModal" class="fixed inset-0 bg-black bg-opacity-50 modal-backdrop hidden z-50">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+                <div class="sticky top-0 bg-white border-b px-6 py-4 flex justify-between items-center">
+                    <h3 id="modalTitle" class="text-xl font-bold text-gray-900"></h3>
+                    <button onclick="closeModal()" class="text-gray-400 hover:text-gray-600">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+                <div id="modalContent" class="p-6"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- footer -->
+    <div class="w-full bg-[#090021] mt-1 lg:mt-12">
+        <div class="w-[90%] mx-auto flex flex-wrap md:flex-nowrap h-auto md:h-[537px] gap-8 md:gap-0">
+
+            <div class="w-full p-2 px-2 lg:p-5 sm:w-1/2 md:w-1/3">
+                <!-- logo footer -->
+                <div class="w-full h-[10%] mt-5 flex justify-center items-center">
+                    <img src="../image/logoTrip.png" alt="Logo" class="h-14 lg:h-16 object-contain w-auto max-h-[56px]" />
+                </div>
+
+                <p class="mt-5 text-sm text-white md:text-base">
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit. At, eos vitae cumque sequi necessitatibus
+                    deleniti
+                    nisi ducimus veniam non, ut odio. Ex quod, fugit debitis rerum animi consectetur exercitationem
+                    mollitia,
+                    praesentium voluptatem illum id optio! Officia quidem cum eligendi doloribus impedit nobis voluptas
+                    optio,
+                    nihil similique ducimus, nemo, quibusdam eius.
+                </p>
+            </div>
+
+            <div class="w-full lg:p-5 sm:w-1/2 md:w-1/3">
+                <div class="w-full h-[10%] lg:mt-5 flex justify-start items-center mt-1">
+                    <h3 class="text-lg font-bold text-white">Contact Us</h3>
+                </div>
+                <div class="w-full h-[30px] flex items-center mt-2 gap-4">
+                    <i class="text-xl text-white fa-regular fa-envelope"></i>
+                    <p class="text-white">info@yourcompany.com</p>
+                </div>
+                <div class="w-full h-[30px] flex items-center mt-2 gap-4">
+                    <i class="text-xl text-white fa-solid fa-phone"></i>
+                    <p class="text-white">+(855) 456-7890</p>
+                </div>
+                <div class="w-full h-[250px] rounded-[10px] mt-5">
+                    <iframe class="object-cover w-full h-full rounded-[10px]"
+                        src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d1991562.9708896878!2d104.63834878032793!3d12.858034547092315!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2skh!4v1747901816677!5m2!1sen!2skh"
+                        width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+
+            <div class="w-full lg:p-5 sm:w-1/2 md:w-1/3">
+                <div class="w-full h-[10%] mt-5 flex justify-start items-center">
+                    <h3 class="text-lg font-bold text-white">Links</h3>
+                </div>
+                <div class="w-full h-auto mt-2">
+                    <ul class="space-y-2 text-white">
+                    <li><a href="../../../index.html" class="hover:text-blue-600 FsTDes"><i class="fa-solid fa-house"></i>   </a></li>
+                    <li><a href="../../../index.html" class="hover:text-blue-600 FsTDes">គោលដៅ</a></li>
+                    <li><a href="../../../index.html" class="hover:text-blue-600 FsTDes">សកម្មភាព</a></li>
+                    <li><a href="../plan-your-trip.html" class="hover:text-blue-600 FsTDes">ផែនការធ្វើដំណើរ</a></li>
+                </ul>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- JS Scripts -->
+    <!-- <script type="module" src="../../js/index.js"></script> -->
+    <script src="../js/index.js"></script>
+    <script>
+        const images = [
+            "https://www.state.gov/wp-content/uploads/2023/07/shutterstock_272818916v2-2110x1406-1.jpg",
+            "https://duaelbluiumc3.cloudfront.net/Media/Images/InboundImages/052023/Cambodia/camculturalguide-history-angkorian-period.jpg",
+            "https://asset.cambodia.gov.kh/tourism/2024/07/photo_2024-07-08_10-07-29.jpg",
+            "https://cdn.cc-times.com/kh.cc-times.com/media/65101/large/photo_2024-07-07_09-30-29-1-1024x768.jpg?1751854685"
+        ];
+
+        const container = document.getElementById("carousel-container");
+
+        // create carousel items
+        images.forEach(src => {
+            const div = document.createElement("div");
+            div.className = "carousel-item absolute w-full h-full bg-center bg-cover rounded-lg shadow-lg transition-all duration-700";
+            div.style.backgroundImage = `url(${src})`;
+            container.appendChild(div);
+        });
+
+        const items = document.querySelectorAll(".carousel-item");
+        let index = 0;
+
+        function updateCarousel() {
+            items.forEach((item, i) => {
+                const offset = (i - index + items.length) % items.length;
+
+                item.style.opacity = "0";
+                item.style.transform = "scale(0.7) translateX(0) rotateY(0deg)";
+                item.style.zIndex = "1";
+
+                if (offset === 0) {
+                    item.style.opacity = "1";
+                    item.style.transform = "scale(1) translateX(0) rotateY(0deg)";
+                    item.style.zIndex = "3";
+                } else if (offset === 1) {
+                    item.style.opacity = "0.8";
+                    item.style.transform = "scale(0.9) translateX(45%) rotateY(-15deg)";
+                    item.style.zIndex = "2";
+                } else if (offset === items.length - 1) {
+                    item.style.opacity = "0.8";
+                    item.style.transform = "scale(0.9) translateX(-45%) rotateY(15deg)";
+                    item.style.zIndex = "2";
+                }
+            });
+        }
+
+        // add button functionality
+        document.getElementById("prev").addEventListener("click", () => {
+            index = (index - 1 + items.length) % items.length;
+            updateCarousel();
+        });
+
+        document.getElementById("next").addEventListener("click", () => {
+            index = (index + 1) % items.length;
+            updateCarousel();
+        });
+
+        // auto slide
+        setInterval(() => {
+            index = (index + 1) % items.length;
+            updateCarousel();
+        }, 5000);
+
+        updateCarousel();
+    </script>
+</body>
+
+</html>

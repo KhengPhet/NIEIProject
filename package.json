@@ -1,9 +1,10 @@
 {
   "dependencies": {
     "@tailwindcss/cli": "^4.1.12",
+    "@tailwindcss/line-clamp": "^0.4.4",
     "tailwindcss": "^4.1.12"
   },
-   "scripts": {
+  "scripts": {
     "server": "json-server --watch db.json --port 3000"
   }
 }

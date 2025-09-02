@@ -2,239 +2,103 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Views Page</title>
-    <link rel="stylesheet" href="../output.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cambodia Gallery - Discover Beautiful Locations</title>
+  <!-- TailwindCSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
 </head>
 
-<body>
-    <!-- Header -->
-    <header class="fixed top-0 left-0 w-full bg-white shadow-md z-50">
-        <div class="container mx-auto flex items-center justify-between h-[70px] px-4">
+<body class="bg-gray-50 min-h-screen">
 
-            <!-- Logo -->
-            <a href="index.html" class="flex items-center space-x-2">
-                <img src="./NIEI.png" alt="Logo" class="h-8 w-auto">
-                <span class="sm:text-sm md:text-xl font-bold text-blue-600">Trip Cambodia</span>
-            </a>
+  <!-- Header -->
+  <header class="fixed top-0 left-0 w-full bg-white shadow-md z-50">
+    <div class="container mx-auto flex items-center justify-between h-[70px] px-4">
 
-            <!-- Navigation -->
-            <nav class="hidden md:flex space-x-6 font-medium text-gray-700">
-                <a href="index.html" class="hover:text-blue-600">Home</a>
-                <a href="#DestinationsPage" class="hover:text-blue-600">Destinations</a>
-                <a href="#ActivitiesPage" class="hover:text-blue-600">Activities</a>
-                <a href="#TripPlansPage" class="hover:text-blue-600">Trip Plan</a>
-            </nav>
+      <!-- Logo -->
+      <a href="index.html" class="flex items-center space-x-2">
+        <img src="./src/components/image/NIEI.png" alt="Trip Cambodia Logo" class="h-8 w-auto">
+        <span class="sm:text-sm md:text-xl font-bold text-blue-600">Trip Cambodia</span>
+      </a>
 
-            <!-- CTA Button -->
-            <a href="./plan-your-trip.html"
-                class="hidden md:inline-block px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">
-                Plan Your Trip
-            </a>
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex space-x-6 font-medium text-gray-700">
+        <a href="index.html" class="hover:text-blue-600">Home</a>
+        <a href="#DestinationsPage" class="hover:text-blue-600">Destinations</a>
+        <a href="#ActivitiesPage" class="hover:text-blue-600">Activities</a>
+        <a href="#TripPlansPage" class="hover:text-blue-600">Trip Plan</a>
+      </nav>
 
-            <!-- Mobile Menu Button -->
-            <button id="menuBtn" aria-label="Toggle Menu"
-                class="md:hidden text-gray-700 focus:outline-none text-2xl">☰</button>
-        </div>
+      <!-- CTA Button -->
+      <a href="./src/components/plan-your-trip.html"
+        class="hidden md:inline-block px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">
+        Plan Your Trip
+      </a>
 
-        <!-- Mobile Slide-out Menu -->
-        <!-- Mobile Dropdown Menu -->
-        <div id="mobileMenu" class="hidden md:hidden bg-white shadow-md overflow-hidden">
-            <nav id="mobileNav"
-                class="flex flex-col space-y-4 px-6 py-4 transform -translate-x-full transition-transform duration-300 ease-in-out">
-                <a href="index.html" class="hover:text-blue-600">Home</a>
-                <a href="#DestinationsPage" class="hover:text-blue-600">Destinations</a>
-                <a href="#ActivitiesPage" class="hover:text-blue-600">Activities</a>
-                <a href="#TripPlansPage" class="hover:text-blue-600">Trip Plan</a>
-                <a href="./plan-your-trip.html"
-                    class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition text-center w-[150px]">
-                    Plan Your Trip
-                </a>
-            </nav>
-        </div>
-
-    </header>
-
-
-    <div id="boxView" class="w-full md:w-[90%] m-auto mt-8 grid gap-6 md:gap-8 sm:grid-cols-2 lg:grid-cols-4">
-
-        <!-- Card 1 -->
-        <div class="bg-white rounded-xl shadow hover:shadow-lg overflow-hidden transition">
-            <img src="https://source.unsplash.com/400x300/?angkor,temple" alt="Angkor Wat"
-                class="w-full h-48 object-cover">
-            <div class="p-4 space-y-2">
-                <h2 class="text-xl font-bold text-gray-800">Angkor Wat</h2>
-                <p class="text-gray-600 text-sm">Explore the iconic Angkor Wat temple and learn about Cambodia's rich
-                    heritage.</p>
-                <div class="flex flex-wrap gap-2 mt-3">
-                    <span class="px-3 py-1 bg-blue-100 text-blue-600 text-xs rounded-full">Siem Reap</span>
-                    <span class="px-3 py-1 bg-green-100 text-green-600 text-xs rounded-full">Culture</span>
-                </div>
-                <a href="./plan-your-trip.html"
-                    class="block mt-4 w-full text-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">Plan
-                    Trip</a>
-            </div>
-        </div>
-
-        <!-- Card 2 -->
-        <div class="bg-white rounded-xl shadow hover:shadow-lg overflow-hidden transition">
-            <img src="https://source.unsplash.com/400x300/?cambodia,beach" alt="Sihanoukville Beach"
-                class="w-full h-48 object-cover">
-            <div class="p-4 space-y-2">
-                <h2 class="text-xl font-bold text-gray-800">Sihanoukville Beach</h2>
-                <p class="text-gray-600 text-sm">Relax on Cambodia’s pristine beaches and enjoy crystal-clear waters.
-                </p>
-                <div class="flex flex-wrap gap-2 mt-3">
-                    <span class="px-3 py-1 bg-blue-100 text-blue-600 text-xs rounded-full">Sihanoukville</span>
-                    <span class="px-3 py-1 bg-green-100 text-green-600 text-xs rounded-full">Sea</span>
-                </div>
-                <a href="./plan-your-trip.html"
-                    class="block mt-4 w-full text-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">Plan
-                    Trip</a>
-            </div>
-        </div>
-
-        <!-- Card 3 -->
-        <div class="bg-white rounded-xl shadow hover:shadow-lg overflow-hidden transition">
-            <img src="https://source.unsplash.com/400x300/?cambodia,jungle" alt="Cardamom Mountains"
-                class="w-full h-48 object-cover">
-            <div class="p-4 space-y-2">
-                <h2 class="text-xl font-bold text-gray-800">Cardamom Mountains</h2>
-                <p class="text-gray-600 text-sm">Adventure in the lush Cardamom Mountains with trekking and wildlife
-                    exploration.</p>
-                <div class="flex flex-wrap gap-2 mt-3">
-                    <span class="px-3 py-1 bg-blue-100 text-blue-600 text-xs rounded-full">Cardamom</span>
-                    <span class="px-3 py-1 bg-green-100 text-green-600 text-xs rounded-full">Adventure</span>
-                </div>
-                <a href="./plan-your-trip.html"
-                    class="block mt-4 w-full text-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">Plan
-                    Trip</a>
-            </div>
-        </div>
-
-        <!-- Card 4 -->
-        <div class="bg-white rounded-xl shadow hover:shadow-lg overflow-hidden transition">
-            <img src="https://source.unsplash.com/400x300/?cambodia,countryside" alt="Countryside"
-                class="w-full h-48 object-cover">
-            <div class="p-4 space-y-2">
-                <h2 class="text-xl font-bold text-gray-800">Cambodian Countryside</h2>
-                <p class="text-gray-600 text-sm">Experience rural life, rice paddies, and traditional villages in
-                    Cambodia.</p>
-                <div class="flex flex-wrap gap-2 mt-3">
-                    <span class="px-3 py-1 bg-blue-100 text-blue-600 text-xs rounded-full">Rural</span>
-                    <span class="px-3 py-1 bg-green-100 text-green-600 text-xs rounded-full">Culture</span>
-                </div>
-                <a href="./plan-your-trip.html"
-                    class="block mt-4 w-full text-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">Plan
-                    Trip</a>
-            </div>
-        </div>
-
-        <!-- Card 5 -->
-        <div class="bg-white rounded-xl shadow hover:shadow-lg overflow-hidden transition">
-            <img src="https://source.unsplash.com/400x300/?cambodia,river" alt="Tonle Sap"
-                class="w-full h-48 object-cover">
-            <div class="p-4 space-y-2">
-                <h2 class="text-xl font-bold text-gray-800">Tonle Sap Lake</h2>
-                <p class="text-gray-600 text-sm">Cruise the largest freshwater lake in Southeast Asia and visit floating
-                    villages.</p>
-                <div class="flex flex-wrap gap-2 mt-3">
-                    <span class="px-3 py-1 bg-blue-100 text-blue-600 text-xs rounded-full">Siem Reap</span>
-                    <span class="px-3 py-1 bg-green-100 text-green-600 text-xs rounded-full">Nature</span>
-                </div>
-                <a href="./plan-your-trip.html"
-                    class="block mt-4 w-full text-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">Plan
-                    Trip</a>
-            </div>
-        </div>
-
-        <!-- Card 6 -->
-        <div class="bg-white rounded-xl shadow hover:shadow-lg overflow-hidden transition">
-            <img src="https://source.unsplash.com/400x300/?cambodia,monk" alt="Wat Phnom"
-                class="w-full h-48 object-cover">
-            <div class="p-4 space-y-2">
-                <h2 class="text-xl font-bold text-gray-800">Wat Phnom</h2>
-                <p class="text-gray-600 text-sm">Visit Phnom Penh’s iconic temple and enjoy city views and history.</p>
-                <div class="flex flex-wrap gap-2 mt-3">
-                    <span class="px-3 py-1 bg-blue-100 text-blue-600 text-xs rounded-full">Phnom Penh</span>
-                    <span class="px-3 py-1 bg-green-100 text-green-600 text-xs rounded-full">Culture</span>
-                </div>
-                <a href="./plan-your-trip.html"
-                    class="block mt-4 w-full text-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">Plan
-                    Trip</a>
-            </div>
-        </div>
-
-        <!-- Card 7 -->
-        <div class="bg-white rounded-xl shadow hover:shadow-lg overflow-hidden transition">
-            <img src="https://source.unsplash.com/400x300/?cambodia,mountain" alt="Kulen Mountain"
-                class="w-full h-48 object-cover">
-            <div class="p-4 space-y-2">
-                <h2 class="text-xl font-bold text-gray-800">Kulen Mountain</h2>
-                <p class="text-gray-600 text-sm">Hike the sacred Kulen Mountain with waterfalls, caves, and scenic
-                    views.</p>
-                <div class="flex flex-wrap gap-2 mt-3">
-                    <span class="px-3 py-1 bg-blue-100 text-blue-600 text-xs rounded-full">Siem Reap</span>
-                    <span class="px-3 py-1 bg-green-100 text-green-600 text-xs rounded-full">Adventure</span>
-                </div>
-                <a href="./plan-your-trip.html"
-                    class="block mt-4 w-full text-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">Plan
-                    Trip</a>
-            </div>
-        </div>
-
-        <!-- Card 8 -->
-        <div class="bg-white rounded-xl shadow hover:shadow-lg overflow-hidden transition">
-            <img src="https://source.unsplash.com/400x300/?cambodia,market" alt="Local Market"
-                class="w-full h-48 object-cover">
-            <div class="p-4 space-y-2">
-                <h2 class="text-xl font-bold text-gray-800">Local Markets</h2>
-                <p class="text-gray-600 text-sm">Experience Cambodia’s vibrant markets with local foods, crafts, and
-                    souvenirs.</p>
-                <div class="flex flex-wrap gap-2 mt-3">
-                    <span class="px-3 py-1 bg-blue-100 text-blue-600 text-xs rounded-full">Phnom Penh</span>
-                    <span class="px-3 py-1 bg-green-100 text-green-600 text-xs rounded-full">Culture</span>
-                </div>
-                <a href="./plan-your-trip.html"
-                    class="block mt-4 w-full text-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">Plan
-                    Trip</a>
-            </div>
-        </div>
-
+      <!-- Mobile Menu Button -->
+      <button id="menuBtn" aria-label="Toggle Menu"
+        class="md:hidden text-gray-700 focus:outline-none text-2xl">☰</button>
     </div>
 
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-white shadow-md overflow-hidden">
+      <nav id="mobileNav"
+        class="flex flex-col space-y-4 px-6 py-4 transform -translate-x-full transition-transform duration-300 ease-in-out">
+        <a href="index.html" class="hover:text-blue-600">Home</a>
+        <a href="#DestinationsPage" class="hover:text-blue-600">Destinations</a>
+        <a href="#ActivitiesPage" class="hover:text-blue-600">Activities</a>
+        <a href="#TripPlansPage" class="hover:text-blue-600">Trip Plan</a>
+        <a href="./src/components/plan-your-trip.html"
+          class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition text-center w-[150px]">
+          Plan Your Trip
+        </a>
+      </nav>
+    </div>
+  </header>
 
-    <!-- Footer -->
-    <footer class="bg-gray-800 text-white text-center py-6 mt-12">
-        <p>&copy; 2025 Trip Cambodia. All rights reserved.</p>
-    </footer>
+  <!-- Main Content -->
+  <main class="container mx-auto px-4 py-8 mt-36">
+    <!-- Title Section -->
+    <section id="TitleSection" class="text-left mb-8  w-[75%] m-auto p-4"></section>
 
-    <!-- Mobile Menu Script -->
-    <script>
-        const menuBtn = document.getElementById("menuBtn");
-        const mobileMenu = document.getElementById("mobileMenu");
-        const mobileNav = document.getElementById("mobileNav");
+    <!-- Image Gallery -->
+    <section id=" " class="w-full max-w-6xl mx-auto"></section>
 
-        // Toggle menu open/close
-        menuBtn.addEventListener("click", () => {
-            mobileMenu.classList.toggle("hidden");
+    <!-- Province Section -->
+    <section id="ProvinceSection" class="text-center mb-8 mt-20"></section>
 
-            setTimeout(() => {
-                mobileNav.classList.toggle("-translate-x-full");
-                mobileNav.classList.toggle("translate-x-0");
-            }, 100);
-        });
+    <!-- Experience Section -->
+    <section id="CardView" class="mt-16 max-w-6xl mx-auto px-4 space-y-16">
+     
+    </section>
+  </main>
 
-        // Close menu immediately when clicking a link
-        document.querySelectorAll("#mobileNav a").forEach(link => {
-            link.addEventListener("click", () => {
-                mobileNav.classList.add("-translate-x-full");
-                mobileNav.classList.remove("translate-x-0");
-                mobileMenu.classList.add("hidden"); // 👉 instantly hide menu bar
-            }, 3000);
-        });
-    </script>
+  <!-- Script -->
+   <script type="module" src="./js/index.js"></script>  
+  <script>
+    const menuBtn = document.getElementById("menuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+    const mobileNav = document.getElementById("mobileNav");
+
+    // Toggle menu
+    menuBtn.addEventListener("click", () => {
+      mobileMenu.classList.toggle("hidden");
+      setTimeout(() => {
+        mobileNav.classList.toggle("-translate-x-full");
+        mobileNav.classList.toggle("translate-x-0");
+      }, 100);
+    });
+
+    // Close menu on link click
+    document.querySelectorAll("#mobileNav a").forEach(link => {
+      link.addEventListener("click", () => {
+        mobileNav.classList.add("-translate-x-full");
+        mobileNav.classList.remove("translate-x-0");
+        mobileMenu.classList.add("hidden");
+      });
+    });
+  </script>
+
 </body>
 
 </html>
