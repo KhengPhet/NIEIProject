@@ -29,52 +29,47 @@
 
 <body class="bg-gray-50 text-gray-800">
 
-  <!-- Header -->
-  <header class="fixed top-0 left-0 w-full bg-white shadow-md z-50">
-    <div class="container mx-auto flex items-center justify-between h-[70px] px-4">
+  <!-- header -->
+    <header class="fixed top-0 left-0 w-full bg-white shadow-md z-50">
+        <div class="w-[85%] mx-auto flex items-center justify-between h-[70px] px-4">
+            <!-- Logo -->
+            <a href="index.html" class="flex items-center space-x-2">
+                <img src="./image/logoTrip.png" alt="Trip Cambodia Logo" class=" object-cover "
+                    style="width: 56px; height: 56px;" />
+                <!-- <span class="text-base md:text-xl font-bold text-blue-600">ដំណើរកំសាន្តប្រទេសកម្ពុជា</span> -->
+            </a>
 
-      <!-- Logo -->
-      <a href="index.html" class="flex items-center space-x-2">
-        <img src="./image/NIEI.png" alt="Logo" class="h-8 w-auto">
-        <span class="sm:text-sm md:text-xl font-bold text-blue-600">Trip Cambodia</span>
-      </a>
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex space-x-6 text-gray-700 text-lg">
+                <a href="../../../index.html" class="hover:text-blue-600 FsTDes"><i class="fa-solid fa-house"></i></a>
+                <a href="../../../index.html" class="hover:text-blue-600 FsTDes">គោលដៅ</a>
+                <a href="../../../index.html" class="hover:text-blue-600 FsTDes">សកម្មភាព</a>
+                <a href="../plan-your-trip.html" class="hover:text-blue-600 FsTDes">ផែនការធ្វើដំណើរ</a>
+            </nav>
 
-      <!-- Navigation -->
-      <nav class="hidden md:flex space-x-6 font-medium text-gray-700">
-        <a href="../../index.html" class="hover:text-blue-600">Home</a>
-        <a href="../../index.html/" class="hover:text-blue-600">Destinations</a>
-        <a href="../../index.html/" class="hover:text-blue-600">Activities</a>
-        <a href="../../index.html/" class="hover:text-blue-600">Trip Plan</a>
-      </nav>
+            <!-- CTA Button (Desktop only) -->
+            <a href="./src/components/plan-your-trip.html"
+                class="hidden md:inline-block px-4 py-2  text-white rounded-lg  transition">
 
-      <!-- CTA Button -->
-      <a href="./plan-your-trip.html"
-        class="hidden md:inline-block px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">
-        Plan Your Trip
-      </a>
+            </a>
 
-      <!-- Mobile Menu Button -->
-      <button id="menuBtn" aria-label="Toggle Menu"
-        class="md:hidden text-gray-700 focus:outline-none text-2xl">☰</button>
-    </div>
+            <!-- Mobile Menu Button -->
+            <button id="menuBtn" aria-label="Toggle Menu" class="md:hidden text-gray-700 focus:outline-none text-3xl">
+                ☰
+            </button>
+        </div>
 
-    <!-- Mobile Slide-out Menu -->
-    <!-- Mobile Dropdown Menu -->
-    <div id="mobileMenu" class="hidden md:hidden bg-white shadow-md overflow-hidden">
-      <nav id="mobileNav"
-        class="flex flex-col space-y-4 px-6 py-4 transform -translate-x-full transition-transform duration-300 ease-in-out">
-        <a href="../../index.html/" class="hover:text-blue-600">Home</a>
-        <a href="../../index.html/" class="hover:text-blue-600">Destinations</a>
-        <a href="../../index.html/" class="hover:text-blue-600">Activities</a>
-        <a href="../../index.html/" class="hover:text-blue-600">Trip Plan</a>
-        <a href="./plan-your-trip.html"
-          class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition text-center w-[150px]">
-          Plan Your Trip
-        </a>
-      </nav>
-    </div>
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white shadow-md">
+            <nav class="flex flex-col space-y-4 px-6 py-4 font-medium text-gray-700">
+                <a href="../../../index.html" class="hover:text-blue-600 FsTDes"><i class="fa-solid fa-house"></i> </a>
+                <a href="../../../index.html" class="hover:text-blue-600 FsTDes">គោលដៅ</a>
+                <a href="../../../index.html" class="hover:text-blue-600 FsTDes">សកម្មភាព</a>
+                <a href="../plan-your-trip.html" class="hover:text-blue-600 FsTDes">ផែនការធ្វើដំណើរ</a>
 
-  </header>
+            </nav>
+        </div>
+    </header>
 
   <!-- Spacer for fixed header -->
   <div class="h-[70px]"></div>
@@ -85,66 +80,113 @@
     <p class="mt-4 text-lg md:text-xl FsTDes">ជ្រើសរើសគោលដៅ សកម្មភាព និងថ្ងៃរបស់អ្នក ដើម្បីបង្កើតដំណើរកម្សាន្តរបស់អ្នក។</p>
   </section>
 
-  <!-- Trip Planning Form -->
-  <main class="container mx-auto px-4 py-12">
-    <div class="grid gap-8 md:grid-cols-2">
+  <!-- បំពេញផែនការទេសចរណ៍ -->
+<main class="container mx-auto px-4 py-12">
+  <div class="grid gap-8 md:grid-cols-2">
 
-      <!-- Form -->
-      <form id="tripForm" class="bg-white rounded-xl shadow p-6 space-y-4 h-[550px]">
-        <h2 class="text-2xl font-bold mb-4">Choose your options</h2>
+    <!-- ទម្រង់បំពេញ -->
+    <form id="tripForm" class="bg-white rounded-xl shadow p-6 space-y-4 h-[550px]">
+      <h2 class="text-2xl font-bold mb-4 FsTDes">ជ្រើសរើសជម្រើសរបស់អ្នក</h2>
 
-        <!-- Destinations -->
-        <div>
-          <label class="block font-semibold mb-2">Destinations:</label>
-          <select id="destinations" multiple class="w-full border border-gray-300 rounded p-2">
-            <option value="Siem Reap">Siem Reap – Angkor Wat</option>
-            <option value="Phnom Penh">Phnom Penh – Capital City</option>
-            <option value="Sihanoukville">Sihanoukville – Beaches</option>
-            <option value="Kampot">Kampot – Countryside</option>
-            <option value="Battambang">Battambang – Culture</option>
-            <option value="Ratanakiri">Ratanakiri – Nature</option>
-          </select>
-        </div>
-
-        <!-- Activities -->
-        <div>
-          <label class="block font-semibold mb-2">Activities:</label>
-          <select id="activities" multiple class="w-full border border-gray-300 rounded p-2">
-            <option value="Temple Visit">Temple Visit</option>
-            <option value="City Tour">City Tour</option>
-            <option value="Beach Relax">Beach Relax</option>
-            <option value="Hiking">Hiking</option>
-            <option value="Boat Ride">Boat Ride</option>
-            <option value="Food Tasting">Food Tasting</option>
-          </select>
-        </div>
-
-        <!-- Days -->
-        <div>
-          <label class="block font-semibold mb-2">Number of Days:</label>
-          <input type="number" id="days" min="1" max="14" value="3" class="w-full border border-gray-300 rounded p-2">
-        </div>
-
-        <!-- Generate Button -->
-        <button type="button" id="generateBtn"
-          class="w-full bg-red-600 text-white rounded-lg py-2 font-semibold hover:bg-red-700">
-          Generate Itinerary
-        </button>
-      </form>
-
-      <!-- Itinerary Preview -->
-      <div class="bg-white rounded-xl shadow p-6" id="itineraryPreview">
-        <h2 class="text-2xl font-bold mb-4">Your Itinerary Preview</h2>
-        <p class="text-gray-600">Select your destinations, activities, and days, then click "Generate Itinerary".</p>
+      <!-- គោលដៅ -->
+      <div>
+        <label class="block font-semibold mb-2 FsTDes">គោលដៅ:</label>
+        <select id="destinations" multiple class="w-full border border-gray-300 rounded p-2 FsTDes">
+          <option value="Siem Reap">សៀមរាប – អង្គរវត្ត</option>
+          <option value="Phnom Penh">ភ្នំពេញ – ទីក្រុងរដ្ឋធានី</option>
+          <option value="Sihanoukville">ព្រះសីហនុ – ឆ្នេរ</option>
+          <option value="Kampot">កំពត – ជនបទ</option>
+          <option value="Battambang">បាត់ដំបង – វប្បធម៌</option>
+          <option value="Ratanakiri">រតនគិរី – ធម្មជាតិ</option>
+        </select>
       </div>
 
+      <!-- សកម្មភាព -->
+      <div>
+        <label class="block font-semibold mb-2 FsTDes">សកម្មភាព:</label>
+        <select id="activities" multiple class="w-full border border-gray-300 rounded p-2 FsTDes">
+          <option value="Temple Visit">ទស្សនាវត្ត</option>
+          <option value="City Tour">ទស្សនាទីក្រុង</option>
+          <option value="Beach Relax">សម្រាកនៅឆ្នេរ</option>
+          <option value="Hiking">ឡើងភ្នំ</option>
+          <option value="Boat Ride">ជិះទូក</option>
+          <option value="Food Tasting">សាករសជាតិម្ហូប</option>
+        </select>
+      </div>
+
+      <!-- ចំនួនថ្ងៃ -->
+      <div>
+        <label class="block font-semibold mb-2 FsTDes">ចំនួនថ្ងៃ:</label>
+        <input type="number" id="days" min="1" max="14" value="3" class="w-full border border-gray-300 rounded p-2">
+      </div>
+
+      <!-- ប៊ូតុងបង្កើត -->
+      <button type="button" id="generateBtn"
+        class="w-full bg-red-600 text-white rounded-lg py-2 font-semibold hover:bg-red-700 FsTDes">
+        បង្កើតផែនការដំណើរ
+      </button>
+    </form>
+
+    <!-- ការមើលជាមុនផែនការ -->
+    <div class="bg-white rounded-xl shadow p-6 FsTDes" id="itineraryPreview">
+      <h2 class="text-2xl font-bold mb-4 ">ការមើលជាមុននៃផែនការដំណើរ</h2>
+      <p class="text-gray-600">ជ្រើសរើសគោលដៅ សកម្មភាព និងចំនួនថ្ងៃ រួចចុច "បង្កើតផែនការដំណើរ"។</p>
     </div>
-  </main>
+
+  </div>
+</main>
+
 
   <!-- Footer -->
-  <footer class="bg-gray-800 text-white text-center py-6 mt-12">
-    <p>&copy; 2025 Trip Cambodia. All rights reserved.</p>
-  </footer>
+    <footer class="w-full bg-black mt-5">
+        <div class="w-[90%] mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 py-10">
+            <!-- Logo + About -->
+            <div class="flex flex-col items-center md:items-start text-center md:text-left w-[50px] bg-amber-400">
+                <img src="/src/components/image/logoTrip.png" alt="Logo"
+                    class="h-14 lg:h-16 object-contain max-h-[56px]" style="width: 56px; height: 56px;" />
+                <p class="text-sm text-white leading-relaxed">
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit. At, eos vitae
+                    cumque sequi necessitatibus deleniti nisi ducimus veniam non, ut odio.
+                    Ex quod, fugit debitis rerum animi consectetur exercitationem mollitia.
+                </p>
+            </div>
+
+            <!-- Contact Info -->
+            <div>
+                <h3 class="text-lg font-bold text-white mb-4">Contact Us</h3>
+                <div class="flex items-center gap-3 mb-3">
+                    <i class="fa-regular fa-envelope text-white text-xl"></i>
+                    <p class="text-white">info@yourcompany.com</p>
+                </div>
+                <div class="flex items-center gap-3 mb-3">
+                    <i class="fa-solid fa-phone text-white text-xl"></i>
+                    <p class="text-white">+(855) 456-7890</p>
+                </div>
+                <div class="rounded-lg overflow-hidden">
+                    <iframe class="w-full h-48 rounded-lg"
+                        src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d1991562.9708896878!2d104.63834878032793!3d12.858034547092315!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2skh!4v1747901816677!5m2!1sen!2skh"
+                        allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div>
+                <h3 class="text-lg font-bold text-white mb-4">Quick Links</h3>
+                <ul class="space-y-2 text-white">
+                    <li><a href="index.html" class="hover:text-blue-600 FsTDes"><i class="fa-solid fa-house"></i>   </a></li>
+                    <li><a href="#destinationsPage" class="hover:text-blue-600 FsTDes">គោលដៅ</a></li>
+                    <li><a href="#activitiesPage" class="hover:text-blue-600 FsTDes">សកម្មភាព</a></li>
+                    <li><a href="./src/components/plan-your-trip.html" class="hover:text-blue-600 FsTDes">ផែនការធ្វើដំណើរ</a></li>
+                </ul>
+            </div>
+
+        </div>
+
+        <!-- Bottom Bar -->
+        <div class="border-t border-gray-700 py-4 text-c3enter">
+            <p class="text-white text-sm">&copy; 2025 Trip Cambodia. All Rights Reserved.</p>
+        </div>
+    </footer>
 
   <!-- JS -->
   <script>
